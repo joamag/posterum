@@ -15,7 +15,8 @@ class PosterumApp(appier.WebApp):
         import asyncio
 
         if os.name == "nt":
-            asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+            policy = asyncio.WindowsSelectorEventLoopPolicy()  # pylint: disable=W4904
+            asyncio.set_event_loop_policy(policy)
 
     def _version(self):
         return "0.1.1"

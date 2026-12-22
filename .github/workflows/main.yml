@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "latest"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15", "latest"]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
     steps:
@@ -33,7 +33,7 @@ jobs:
           cd src
           PYTHONPATH=. pylint --rcfile ../.pylintrc *
           cd ..
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
 
       - name: Verify code structure with mypy
         run: |
